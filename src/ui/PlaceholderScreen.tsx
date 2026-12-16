@@ -1,4 +1,6 @@
-import { View, Text } from "react-native";
+import { View } from "react-native";
+import { AppText } from "./AppText";
+import { AppButton } from "./AppButton";
 
 type PlaceholderProps = {
   title: string;
@@ -7,7 +9,14 @@ type PlaceholderProps = {
 export function PlaceholderScreen({ title }: PlaceholderProps) {
   return (
     <View style={style.viewContainer}>
-      <Text style={style.title}>{title}</Text>
+      <AppText style={style.title}>{title}</AppText>
+      <AppButton
+        variant="ghost"
+        label="onHome"
+        onPress={() => {
+          console.log("onHome clicked");
+        }}
+      />
     </View>
   );
 }
