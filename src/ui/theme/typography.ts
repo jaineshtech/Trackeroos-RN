@@ -16,6 +16,11 @@ export const textVariants = {
     fontSize: 20,
     lineHeight: 26,
   },
+   button: {
+    fontFamily: fontFamily.extraBold,
+    fontSize: 15,
+    lineHeight: 22,
+  },
   body: {
     fontFamily: fontFamily.regular,
     fontSize: 15,

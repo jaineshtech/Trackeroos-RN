@@ -1,6 +1,7 @@
-import { Pressable, type PressableProps } from "react-native";
+import { Pressable, TouchableOpacity, type PressableProps } from "react-native";
 import { colorTheme } from "./theme/colors";
 import { AppText } from "./AppText";
+import { spacing } from "./theme/spacing";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 
@@ -17,12 +18,23 @@ export function AppButton({
   switch (variant) {
     case "primary":
       return (
-        <Pressable
-          style={[{ backgroundColor: colorTheme.brand.accent }]}
+        <TouchableOpacity
+          style={[{ 
+            backgroundColor: colorTheme.brand.accent, 
+            height: 56,
+            borderRadius: 12,
+            alignItems: 'center',
+            paddingHorizontal: 2,
+            paddingVertical: spacing[4]
+        }]}
           {...rest}
         >
-          <AppText>{label}</AppText>
-        </Pressable>
+          <AppText numberOfLines={1} variant="button" style={{
+            color: 'white',
+            height: 56,
+    
+            }}>{label}</AppText>
+        </TouchableOpacity>
       );
     case "secondary":
       return (
@@ -41,9 +53,9 @@ export function AppButton({
       );
     default:
       return (
-        <Pressable style={[{ backgroundColor: "transparent" }]} {...rest}>
+        <TouchableOpacity style={[{ backgroundColor: "transparent" }]} {...rest}>
           <AppText>{label}</AppText>
-        </Pressable>
+        </TouchableOpacity>
       );
   }
 }

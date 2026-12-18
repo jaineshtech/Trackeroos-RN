@@ -1,21 +1,21 @@
 import { Text, TextProps } from "react-native";
-import { colorTheme, ColorTheme } from "./theme/colors";
+import { colorTheme } from "./theme/colors";
 import { TextVariant, textVariants } from "./theme/typography";
 
 type AppTextProps = TextProps & {
   variant: TextVariant;
-  color: ColorTheme;
+  color: string;
 };
 
 export function AppText({
   variant = "body",
-  color = "accent",
+  color = colorTheme.brand.accent,
   style,
   ...rest
 }: AppTextProps) {
   return (
     <Text
-      style={[textVariants[variant], { color: colorTheme[color] }, style]}
+      style={[textVariants[variant], { color: color }, style]}
       {...rest}
     />
   );
